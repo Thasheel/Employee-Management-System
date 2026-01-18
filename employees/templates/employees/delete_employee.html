@@ -1,0 +1,79 @@
+{% extends 'employees/base.html' %}
+
+{% block title %}Delete Employee - Employee Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h3 class="mb-0">
+                    <i class="bi bi-exclamation-triangle"></i> Delete Employee
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning" role="alert">
+                    <i class="bi bi-info-circle"></i>
+                    <strong>Warning:</strong> This will soft delete the employee (change status to INACTIVE).
+                    The employee record will remain in the database but will not appear in the active employees list.
+                </div>
+                
+                <div class="detail-section mb-4">
+                    <h5 class="mb-3">
+                        <i class="bi bi-person"></i> Employee Information
+                    </h5>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">Employee ID</div>
+                        <div class="detail-value">#{{ employee.id }}</div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">Full Name</div>
+                        <div class="detail-value">{{ employee.name }}</div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">Email Address</div>
+                        <div class="detail-value">{{ employee.email }}</div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">Department</div>
+                        <div class="detail-value">
+                            {% if employee.department %}
+                                {{ employee.department }}
+                            {% else %}
+                                <span class="text-muted">Not specified</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">Current Status</div>
+                        <div class="detail-value">
+                            <span class="badge {% if employee.status == 'ACTIVE' %}bg-success{% else %}bg-secondary{% endif %}">
+                                <i class="bi bi-{% if employee.status == 'ACTIVE' %}check-circle{% else %}x-circle{% endif %}"></i>
+                                {{ employee.get_status_display }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <form method="POST" action="{% url 'delete_employee' employee.id %}">
+                    {% csrf_token %}
+                    
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash"></i> Confirm Delete (Soft Delete)
+                        </button>
+                        <a href="{% url 'employee_detail' employee.id %}" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

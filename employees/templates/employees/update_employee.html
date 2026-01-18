@@ -1,0 +1,92 @@
+{% extends 'employees/base.html' %}
+
+{% block title %}Update Employee - Employee Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="mb-0">
+                    <i class="bi bi-pencil-square"></i> Update Employee
+                </h3>
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-4">
+                    Update information for employee: <strong>{{ employee.name }}</strong> (ID: #{{ employee.id }})
+                </p>
+                
+                <form method="POST" action="{% url 'update_employee' employee.id %}">
+                    {% csrf_token %}
+                    
+                    <!-- Name field -->
+                    <div class="mb-3">
+                        <label for="{{ form.name.id_for_label }}" class="form-label">
+                            {{ form.name.label }} <span class="text-danger">*</span>
+                        </label>
+                        {{ form.name }}
+                        {% if form.name.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.name.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Email field -->
+                    <div class="mb-3">
+                        <label for="{{ form.email.id_for_label }}" class="form-label">
+                            {{ form.email.label }} <span class="text-danger">*</span>
+                        </label>
+                        {{ form.email }}
+                        {% if form.email.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.email.errors }}
+                            </div>
+                        {% endif %}
+                        <div class="form-text">Email must be unique.</div>
+                    </div>
+                    
+                    <!-- Department field -->
+                    <div class="mb-3">
+                        <label for="{{ form.department.id_for_label }}" class="form-label">
+                            {{ form.department.label }}
+                        </label>
+                        {{ form.department }}
+                        {% if form.department.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.department.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Salary field -->
+                    <div class="mb-4">
+                        <label for="{{ form.salary.id_for_label }}" class="form-label">
+                            {{ form.salary.label }}
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text">$</span>
+                            {{ form.salary }}
+                        </div>
+                        {% if form.salary.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.salary.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Submit buttons -->
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-check-circle"></i> Update Employee
+                        </button>
+                        <a href="{% url 'employee_detail' employee.id %}" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
